@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens extracted from the LAP Estates Figma reference.
+ * Use these utilities (bg-navy, text-ink, etc.) instead of raw hex values.
+ */
+@theme inline {
+  --color-navy: #2b3490;
+  --color-yellow: #fdc10e;
+  --color-green: #0b8a5a;
+  --color-ink: #1f2354;
+  --color-charcoal: #2d2d2d;
+  --color-body: #5b6070;
+  --color-muted: #9aa0ae;
+  --color-on-navy: #d8dcf5;
+  --color-soft: #f6f7fa;
+  --color-line: #e6e8ee;
+  --color-field: #eef0f4;
+  --color-footer-text: #c9ccd6;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-white text-body antialiased;
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-navy;
+  }
+}
