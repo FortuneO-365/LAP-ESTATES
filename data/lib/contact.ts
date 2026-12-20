@@ -8,7 +8,7 @@ export interface EnquiryResult {
 /**
  * Client-side integration point for enquiries. It posts to our own API route,
  * which forwards to the backend configured via ENQUIRY_WEBHOOK_URL. Until a
- * backend is connected, the route answers 503 and this returns ok: false.
+ * backend is configured, the route answers 503 and this returns ok: false.
  */
 export async function submitEnquiry(input: EnquiryInput): Promise<EnquiryResult> {
   try {

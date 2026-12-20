@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
@@ -18,7 +19,10 @@ export const metadata: Metadata = {
 };
 
 interface PageProps {
-  searchParams: Promise<{ interest?: string; message?: string }>;
+  searchParams: Promise<{
+    interest?: string | string[];
+    message?: string | string[];
+  }>;
 }
 
 const nextSteps = [
@@ -27,9 +31,7 @@ const nextSteps = [
   "We agree scope and fees in writing before any work begins.",
 ];
 
-export default async function ContactPage({ searchParams }: PageProps) {
-  const params = await searchParams;
-
+export default function ContactPage({ searchParams }: PageProps) {
   return (
     <>
       <PageHero
@@ -85,11 +87,37 @@ export default async function ContactPage({ searchParams }: PageProps) {
             </div>
           </aside>
 
-          <div className="rounded-3xl border border-line bg-white p-6 shadow-sm sm:p-10">
-            <EnquiryForm defaultInterest={params.interest} defaultMessage={params.message} />
-          </div>
+          <Suspense
+            fallback={
+              <div
+                className="flex min-h-80 items-center justify-center rounded-3xl border border-line bg-white p-6 shadow-sm sm:p-10"
+                aria-busy="true"
+              >
+                <p className="text-[14px] text-body">Loading enquiry form…</p>
+              </div>
+            }
+          >
+            <EnquiryFormFromSearchParams searchParams={searchParams} />
+          </Suspense>
         </Container>
       </section>
     </>
+  );
+}
+
+function firstParam(value?: string | string[]) {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+async function EnquiryFormFromSearchParams({ searchParams }: PageProps) {
+  const params = await searchParams;
+
+  return (
+    <div className="rounded-3xl border border-line bg-white p-6 shadow-sm sm:p-10">
+      <EnquiryForm
+        defaultInterest={firstParam(params.interest)}
+        defaultMessage={firstParam(params.message)}
+      />
+    </div>
   );
 }

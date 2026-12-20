@@ -1,5 +1,11 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Enquiry submissions
+
+The contact form posts to `/api/enquiry`. Configure `ENQUIRY_WEBHOOK_URL` on the
+server with an HTTP(S) endpoint that accepts the enquiry JSON. Until it is set,
+the API returns `503` and the form reports that submissions are unavailable.
+
 ## Getting Started
 
 First, run the development server:

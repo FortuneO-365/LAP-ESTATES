@@ -5,7 +5,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
   const properties = await getProperties();
 
-  const staticRoutes = ["", "/properties", "/about", "/contact",].map((path) => ({
+  const staticRoutes = ["", "/properties", "/about", "/services", "/contact"].map((path) => ({
     url: `${base}${path}`,
     lastModified: new Date(),
   }));

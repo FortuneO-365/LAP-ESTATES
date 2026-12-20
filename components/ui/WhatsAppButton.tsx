@@ -11,7 +11,7 @@
  */
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { MessageCircle, X } from 'lucide-react';
+import { X } from 'lucide-react';
 
 /* ─── Config ─────────────────────────────────────────────────────────────── */
 const WHATSAPP_NUMBER   = '2348020205950';  // E.164 without +
@@ -37,15 +37,12 @@ function WhatsAppIcon({ className }: { className?: string }) {
 export default function WhatsAppButton() {
   const [visible,       setVisible]       = useState(true);
   const [showTooltip,   setShowTooltip]   = useState(false);
-  const [tooltipDismissed, setTooltipDismissed] = useState(true);
   const lastScrollY = useRef(0);
   const tooltipTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   /* Show tooltip on first visit */
   useEffect(() => {
-    const dismissed = localStorage.getItem('wa_tooltip_dismissed');
-    if (!dismissed) {
-      setTooltipDismissed(false);
+    if (!localStorage.getItem('wa_tooltip_dismissed')) {
       tooltipTimer.current = setTimeout(() => setShowTooltip(true), 2500);
     }
     return () => { if (tooltipTimer.current) clearTimeout(tooltipTimer.current); };
@@ -71,7 +68,6 @@ export default function WhatsAppButton() {
   const dismissTooltip = (e: React.MouseEvent) => {
     e.stopPropagation();
     setShowTooltip(false);
-    setTooltipDismissed(true);
     localStorage.setItem('wa_tooltip_dismissed', '1');
   };
 
@@ -82,7 +78,7 @@ export default function WhatsAppButton() {
       style={{ willChange: 'transform, opacity' }}
     >
       {/* Tooltip bubble */}
-      {showTooltip && !tooltipDismissed && (
+      {showTooltip && (
         <div className="relative bg-white rounded-2xl shadow-xl border border-gray-100 px-4 py-3 max-w-55 animate-fade-in mr-1">
           {/* Arrow */}
           <div className="absolute -bottom-2 right-6 w-4 h-4 bg-white border-r border-b border-gray-100 rotate-45 transform" />
@@ -106,11 +102,10 @@ export default function WhatsAppButton() {
         href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat with LastMart on WhatsApp"
+        aria-label="Chat with LAP Estates on WhatsApp"
         className="relative w-14 h-14 bg-[#25D366] hover:bg-[#20BD5C] text-white rounded-full shadow-lg hover:shadow-xl flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95"
         onClick={() => {
           setShowTooltip(false);
-          setTooltipDismissed(true);
           localStorage.setItem('wa_tooltip_dismissed', '1');
         }}
       >

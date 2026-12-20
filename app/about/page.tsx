@@ -58,7 +58,7 @@ export default function AboutPage() {
       <CtaBand
         title="Work with a team you can trust."
         description="Tell us about your property or project and a surveyor will respond within one business day."
-        primaryHref="/enquiry"
+        primaryHref="/contact"
         primaryLabel="Start an enquiry"
         secondaryHref="/services"
         secondaryLabel="View our services"

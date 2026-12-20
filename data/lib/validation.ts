@@ -30,7 +30,7 @@ export interface EnquiryInput {
     if (input.phone.trim() && !PHONE_PATTERN.test(input.phone.trim())) {
       errors.phone = "Please enter a valid phone number, or leave it blank.";
     }
-    if (!enquiryInterests.includes(input.interest as (typeof enquiryInterests)[number])) {
+    if (!enquiryInterests.some((interest) => interest === input.interest)) {
       errors.interest = "Please choose what you need help with.";
     }
     if (input.message.trim().length < 10) {

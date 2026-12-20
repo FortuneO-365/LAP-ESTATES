@@ -53,7 +53,7 @@ export function ServiceDetail({ service, reverse = false, tone = "white" }: Serv
           </ul>
 
           <div className="pt-2">
-            <Button href={`/enquiry?interest=${encodeURIComponent(service.title)}`} size="lg">
+            <Button href={`/contact?interest=${encodeURIComponent(service.title)}`} size="lg">
               Enquire about {service.title.toLowerCase()}
             </Button>
           </div>

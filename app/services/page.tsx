@@ -57,7 +57,7 @@ export default function ServicesPage() {
       <CtaBand
         title="Not sure which service you need?"
         description="Tell us what you are trying to achieve and we will point you to the right specialist."
-        primaryHref="/enquiry"
+        primaryHref="/contact"
         primaryLabel="Start an enquiry"
         secondaryHref="/about"
         secondaryLabel="About our team"
