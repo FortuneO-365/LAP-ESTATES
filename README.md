@@ -5,6 +5,11 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 The contact form posts to `/api/enquiry`. Configure `ENQUIRY_WEBHOOK_URL` on the
 server with an HTTP(S) endpoint that accepts the enquiry JSON. Until it is set,
 the API returns `503` and the form reports that submissions are unavailable.
+Use HTTPS for the webhook in production and apply rate limiting at the hosting
+edge before enabling public submissions.
+
+Set `NEXT_PUBLIC_SITE_URL` to the canonical public origin before deployment.
+Without it, canonical metadata and sitemap URLs point to `http://localhost:3000`.
 
 ## Getting Started
 

@@ -3,9 +3,9 @@ import { Suspense } from "react";
 import { PropertyCard } from "@/components/properties/PropertyCard";
 import { PropertyFilters } from "@/components/properties/PropertyFilters";
 import { Container } from "@/components/ui/Container";
-import { getProperties } from "@/data/lib/properties";
 import {
   filterProperties,
+  getProperties,
   parseListing,
   parseSort,
   parseType,

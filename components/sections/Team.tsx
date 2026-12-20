@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { team } from "../../data/site";
@@ -29,7 +30,13 @@ export function Team() {
               >
                 {
                   member.image != null ? (
-                    <img src={member.image?.src} alt="" />
+                    <Image
+                      src={member.image}
+                      alt={member.name}
+                      width={80}
+                      height={80}
+                      className="h-full w-full object-cover"
+                    />
                   ) : (
                     member.initials
                   )
